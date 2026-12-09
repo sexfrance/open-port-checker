@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: shellcheck and bash -n
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Syntax check (bash -n)
+        run: bash -n port-check.sh
+
+      - name: ShellCheck
+        run: |
+          shellcheck --version
+          shellcheck -x port-check.sh
+
+      - name: Smoke test
+        run: |
+          bash port-check.sh --help > /dev/null
+          bash port-check.sh --version
+          bash port-check.sh --self-test
+          # Usage errors exit with 2 and never reach the network.
+          set +e
+          bash port-check.sh 70000; test $? -eq 2
+          bash port-check.sh 1 2 3 4 5 6; test $? -eq 2
