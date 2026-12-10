@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/banner.png" alt="open-port-checker: Is my port open from the internet?" width="100%"></p>
+
 # open-port-checker: is my port open from the internet?
 
 A tiny bash script that checks whether **TCP ports on your own server or PC are reachable from the internet**, and tells you in plain words what to fix when they are not: firewall, a service that is not listening, or a router that does not forward the port (NAT, CGNAT).
@@ -9,6 +11,8 @@ by VeloRDP ([velordp.cloud](https://velordp.cloud))
 ```bash
 curl -fsSL https://velordp.cloud/port-check.sh | bash -s -- 22 443
 ```
+
+<p align="center"><img src="assets/demo.png" alt="open-port-checker example" width="90%"></p>
 
 No install, no account, no API key. Works on Linux and macOS with bash and curl (or wget).
 
